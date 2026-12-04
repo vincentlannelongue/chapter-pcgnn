@@ -1,0 +1,57 @@
+% \documentclass[tikz, border=0mm]{standalone}
+% \usepackage{tikz}
+
+\tikzset{
+    nd/.style={circle, draw, minimum size=0.8cm},
+}
+
+% \begin{document}
+\begin{tikzpicture}[node distance=1.5cm]
+
+    % Nodes
+    \node[nd] (vi) at (0, 0) {$v_i$};
+    \node[nd] (vj) at (1.6, 0.4) {$v_j$};
+    \node[nd] (v1) at (-1.2, 0.8) {};
+    \node[nd] (v2) at (-0.8, -1.2) {};
+    \node[nd] (v3) at (1.3, -1) {};
+    
+    % Edges
+    \draw[very thick] (vi) -- node[above=-3pt, draw=none]{$e_{ij}$} (vj);
+    \draw (vi) -- (v1);
+    \draw (vi) -- (v2);
+    \draw (vj) -- (v3);
+    \draw (v2) -- (v3);
+
+    % Tiny arrows from vi to e_ij
+    \draw[->, bend left] (vi) to (0.6, 0.2);
+    \draw[->, bend right] (vj) to (1, 0.3);
+    
+    \draw[->, bend right=60] (0.5, 0.1) to (0.83, 0.17);
+
+
+% Nodes
+    \node[nd, draw, line width=2pt, font=\bfseries] (vi_) at (5, 0) {$v_i$};
+    \node[nd] (vj_) at (6.6, 0.4) {$v_j$};
+    \node[nd] (v1_) at (3.8, 0.8) {};
+    \node[nd] (v2_) at (4.2, -1.2) {};
+    \node[nd] (v3_) at (6.3, -1) {};
+    
+    % Edges
+    \draw (vi_) -- node[above=-3pt, draw=none]{$e_{ij}$} (vj_);
+    \draw (vi_) -- (v1_);
+    \draw (vi_) -- (v2_);
+    \draw (vj_) -- (v3_);
+    \draw (v2_) -- (v3_);
+
+    % Tiny arrows from vi to e_ij
+    \draw[<-, shorten <=1pt, bend left] (vi_) to (5.6, 0.2);
+    \draw[<-, shorten <=1pt, bend right] (vi_) to (4.47, 0.42);
+    \draw[<-, shorten <=1pt, bend right] (vi_) to (4.6, -0.5);
+
+    \draw[<-, shorten <=1pt, bend left=60] (5.36, -0.25) to (5, -0.47);
+
+    \node (bottom_left) at (-1.6, -1.6) {};
+    \node (bottom_left) at (7, 1.2) {};
+
+\end{tikzpicture}
+% \end{document}
