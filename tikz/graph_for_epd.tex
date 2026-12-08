@@ -1,0 +1,44 @@
+\documentclass[tikz, border=0mm]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{decorations, decorations.text,backgrounds}
+\tikzset{
+    nd/.style={circle, draw, minimum size=0.8cm},
+}
+
+\begin{document}
+\begin{tikzpicture}[node distance=1.5cm, background rectangle/.style={fill=white}, show background rectangle]
+    \definecolor{col0}{rgb}{0.8, 0, 0}
+
+    % Nodes
+    \node[nd] (vi) at (0, 0) {$z_1$};
+    \node[nd] (vj) at (1.6, 0.4) {$z_2$};
+    \node[nd] (v1) at (-1.2, 0.8) {$z_3$};
+    \node[nd] (v2) at (-0.8, -1.2) {$z_4$};
+    \node[nd] (v3) at (1.3, -1) {$z_5$};
+
+    % For decoder
+    % \node[nd] (vi) at (0, 0) {$\tilde{z_1}$};
+    % \node[nd] (vj) at (1.6, 0.4) {$\tilde{z_2}$};
+    % \node[nd] (v1) at (-1.2, 0.8) {$\tilde{z_3}$};
+    % \node[nd] (v2) at (-0.8, -1.2) {$\tilde{z_4}$};
+    % \node[nd] (v3) at (1.3, -1) {$\tilde{z_5}$};
+
+    % BG node
+    \node (bottom_left) at (-1.6, -1.6) {};
+    \node (top_right) at (2, 1.2) {};
+    
+    % Edges
+    \draw (vi) -- (vj);
+    \draw (vi) -- (v1);
+    \draw (vi) -- (v2);
+    \draw (vj) -- (v3);
+    \draw (v2) -- (v3);
+
+
+    % For processor
+    % \draw[-stealth, thick, draw=col0] (vj) to (vi);
+    % \draw[-stealth, thick, draw=col0] (v1) to (vi);
+    % \draw[-stealth, thick, draw=col0] (v2) to (vi);
+
+\end{tikzpicture}
+\end{document}
